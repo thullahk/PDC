@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="account_cheque_systray.ChequeSystray" owl="1">
+        <t t-if="state.isVisible">
+            <Dropdown>
+                <t t-set-slot="toggler">
+                    <div class="o_systray_item p-3 cursor-pointer position-relative">
+                        <i class="fa fa-credit-card fa-lg text-white"/>
+                        <span t-if="state.cheques.length > 0"
+                              class="position-absolute top-0 start-100 translate-middle p-1 badge rounded-pill bg-danger"
+                              style="font-size: 0.6rem;">
+                            <t t-esc="state.cheques.length"/>
+                        </span>
+                    </div>
+                </t>
+
+                <div class="dropdown-header fw-bold border-bottom py-2">
+                    Pending Cheques
+                </div>
+
+                <div class="d-flex flex-column">
+                    <t t-foreach="state.cheques" t-as="cheque" t-key="cheque.id">
+                        <DropdownItem class="'w-100'" onSelected="() => this.openPayment(cheque.id)">
+                            <div class="d-flex flex-column w-100">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="fw-bold text-truncate" style="max-width: 120px;">
+                                        <t t-esc="cheque.number"/>
+                                    </span>
+                                    <span t-attf-class="badge bg-{{cheque.status}}">
+                                        <t t-if="cheque.days == 0">Today</t>
+                                        <t t-elif="cheque.days &gt; 0"><t t-esc="cheque.days"/> Days</t>
+                                        <t t-else="">Overdue</t>
+                                    </span>
+                                </div>
+                                <div class="small text-muted d-flex justify-content-between mt-1">
+                                    <span class="text-truncate" style="max-width: 100px;">
+                                        <t t-esc="cheque.bank"/>
+                                    </span>
+                                    <span>
+                                        <t t-esc="cheque.amount"/> <t t-esc="cheque.currency"/>
+                                    </span>
+                                </div>
+                                <div class="small text-muted text-truncate mt-1"
+                                     t-if="cheque.partner or cheque.invoice">
+                                    <t t-esc="cheque.partner"/>
+                                    <t t-if="cheque.partner and cheque.invoice"> / </t>
+                                    <t t-esc="cheque.invoice"/>
+                                </div>
+                            </div>
+                        </DropdownItem>
+                    </t>
+                </div>
+
+                <t t-if="state.cheques.length === 0">
+                    <DropdownItem class="'text-center text-muted w-100'">
+                        <i>No pending cheques</i>
+                    </DropdownItem>
+                </t>
+
+            </Dropdown>
+        </t>
+    </t>
+</templates>

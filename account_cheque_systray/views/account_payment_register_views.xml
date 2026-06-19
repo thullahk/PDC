@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_account_payment_register_form_inherit_cheque_systray" model="ir.ui.view">
+        <field name="name">account.payment.register.form.inherit.cheque.systray</field>
+        <field name="model">account.payment.register</field>
+        <field name="inherit_id" ref="account.view_account_payment_register_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='group2']/field[@name='communication']" position="after">
+                <field name="is_cheque_payment"
+                       groups="account.group_account_invoice"
+                       attrs="{'invisible': [('payment_type', '!=', 'inbound')]}"/>
+                <field name="bank_name"
+                       readonly="1"
+                       groups="account.group_account_invoice"
+                       attrs="{'invisible': ['|', ('is_cheque_payment', '=', False), ('payment_type', '!=', 'inbound')]}"/>
+                <field name="cheque_number"
+                       groups="account.group_account_invoice"
+                       attrs="{'invisible': ['|', ('is_cheque_payment', '=', False), ('payment_type', '!=', 'inbound')]}"/>
+                <field name="cheque_date"
+                       groups="account.group_account_invoice"
+                       attrs="{'invisible': ['|', ('is_cheque_payment', '=', False), ('payment_type', '!=', 'inbound')]}"/>
+                <field name="cheque_expiry_date"
+                       groups="account.group_account_invoice"
+                       attrs="{
+                           'invisible': ['|', ('is_cheque_payment', '=', False), ('payment_type', '!=', 'inbound')],
+                           'required': [('is_cheque_payment', '=', True)]
+                       }"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
