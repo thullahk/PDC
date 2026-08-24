@@ -1,47 +1,28 @@
 {
-    'name': "Post-Dated Cheques (PDC) Management",
-    'summary': "Track post-dated cheque payments with systray notifications for expiring and overdue cheques.",
-    'description': """
-Post-Dated Cheques (PDC) Management for Odoo 16
-=================================================
-
-Effortlessly manage post-dated cheque (PDC) payments directly within Odoo's
-Accounting module. This app adds cheque tracking fields to customer payments,
-integrates with the invoice payment registration wizard, and provides a
-real-time systray notification widget so you never miss an expiring cheque.
-
-Key Features
-------------
-* **Cheque Details on Payments** – Record cheque number, origin date, expiry
-  date, and bank name on every inbound customer payment.
-* **Register Payment Wizard** – Capture cheque details when registering
-  payments directly from customer invoices.
-* **Systray Notifications** – A live notification bell in the Odoo top bar
-  shows all pending cheques sorted by urgency with color-coded badges
-  (green = OK, orange = expiring soon, red = overdue).
-* **One-Click Navigation** – Click any cheque in the systray dropdown to
-  jump straight to the payment record.
-* **Validation & Safety** – Enforces mandatory expiry dates and prevents
-  assigning a single cheque to multiple ungrouped payments.
-* **Full Tracking** – All cheque fields support Odoo's built-in chatter
-  tracking for complete audit trails.
-
-Technical Details
------------------
-* Extends ``account.payment`` and ``account.payment.register`` models.
-* OWL-based systray component using Odoo 16 web framework.
-* Respects ``account.group_account_invoice`` security group.
-* Lightweight – depends only on the ``account`` module.
+    'name': "Advanced PDC & Cheque Management",
+    'summary': """
+        Manage Post-Dated Cheques with Intelligent Systray Notifications and Expiry Tracking.
     """,
-    'author': "Digitz Technologies",
-    'website': "https://www.digitztechnologies.com",
-    'support': "support@digitztechnologies.com",
-    'category': 'Accounting/Payment',
+    'description': """
+        Elevate your accounting workflow with advanced Post-Dated Cheques (PDC) management.
+        This module provides seamless tracking of cheque payments and integrates an intelligent
+        systray notification system. Users are proactively alerted about pending and expiring
+        cheques directly from the Odoo backend, ensuring zero missed deadlines.
+        
+        Key Features:
+        - Integrated Cheque Fields in Payment Forms
+        - Systray Notifications for Expiring Cheques
+        - Color-coded Urgency Tracking (Overdue, Today, Future)
+        - Direct One-Click Navigation to Cheque Records
+    """,
+    'author': "Rahmathullah K / Digitz Technologies",
+    'website': "https://digitz.ae",
+    'category': 'Accounting/Localizations',
     'version': '16.0.1.0.0',
     'depends': ['account'],
     'data': [
         'views/account_payment_register_views.xml',
-        'views/account_payment_views.xml',
+        'views/account_payment_views.xml'
     ],
     'assets': {
         'web.assets_backend': [
@@ -59,9 +40,9 @@ Technical Details
         'static/description/technical_specs.png',
     ],
     'installable': True,
+    'application': True,
     'auto_install': False,
-    'application': False,
-    'license': 'LGPL-3',
+    'license': 'OPL-1',
     'price': 0.00,
     'currency': 'USD',
 }

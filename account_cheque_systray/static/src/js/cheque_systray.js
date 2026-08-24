@@ -22,7 +22,7 @@ export class ChequeSystray extends Component {
 
         onWillStart(async () => {
             try {
-                const hasAccess = await this.orm.call("account.payment", "check_cheque_systray_access", [])
+                const hasAccess = await this.orm.call("account.payment", "check_systray_access", [])
                     .catch(() => false);
 
                 this.state.isVisible = hasAccess;
@@ -64,4 +64,4 @@ export const systrayItem = {
     Component: ChequeSystray,
 };
 
-registry.category("systray").add("account_cheque_systray.ChequeSystray", systrayItem, { sequence: 100 });
+registry.category("systray").add("ChequeSystray", systrayItem, { sequence: 100 });

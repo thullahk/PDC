@@ -21,14 +21,8 @@ class AccountPaymentRegister(models.TransientModel):
                 'cheque_expiry_date': False,
             }
 
-        # When several invoices/bills are selected, Odoo can create one payment per document unless
-        # "Group Payments" is enabled. For cheques we can't reliably assign one cheque to multiple
-        # payments created in batch, so force the user to either group or process one-by-one.
-        move_count = len(self.line_ids.mapped('move_id'))
-        if move_count > 1 and not self.group_payment:
-            if self.can_group_payments:
-                raise ValidationError(_("For cheque payments, enable 'Group Payments' to register a single cheque for multiple documents, or register the payment one document at a time."))
-            raise ValidationError(_("For cheque payments, please register the payment one document at a time."))
+        if self.total_payments_amount > 1 and not self.group_payment:
+            raise ValidationError(_("Enable Group Payment to register one cheque against multiple invoices."))
 
         if not self.cheque_expiry_date:
             raise ValidationError(_("Cheque expiry date is required for cheque payments."))

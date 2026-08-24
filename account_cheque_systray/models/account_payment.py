@@ -23,27 +23,21 @@ class AccountPayment(models.Model):
                 raise ValidationError(_("Cheque expiry date is required for cheque payments."))
 
     @api.model
-    def check_cheque_systray_access(self):
-        # Keep access logic fully within the 'account' module footprint.
-        # 'Billing' users (Invoicing app) can see the cheque systray.
+    def check_systray_access(self):
         return self.env.user.has_group('account.group_account_invoice')
 
     @api.model
     def get_cheque_dashboard_data(self):
-        if not self.check_cheque_systray_access():
-            return []
-
         payments = self.search([
             ('is_cheque_payment', '=', True),
             ('payment_type', '=', 'inbound'),
             ('partner_type', '=', 'customer'),
-            # account.payment inherits account.move's state in Odoo 16.
-            ('state', '=', 'posted'),
+            ('state', 'in', ['in_process', 'paid']),
             ('cheque_expiry_date', '!=', False),
-        ], order='cheque_expiry_date asc, id desc')
+        ])
 
         cheque_list = []
-        today = fields.Date.context_today(self)
+        today = fields.Date.today()
 
         for payment in payments:
             days_remaining = (payment.cheque_expiry_date - today).days
@@ -53,19 +47,18 @@ class AccountPayment(models.Model):
             elif days_remaining <= 3:
                 status = 'warning'
 
-            linked_invoice = payment.reconciled_invoice_ids[:1]
+            linked_invoice = payment.reconciled_invoice_ids[:1] or payment.invoice_ids[:1]
             cheque_list.append({
                 'id': payment.id,
                 'number': payment.cheque_number or 'N/A',
                 'bank': payment.bank_name or 'Unknown',
-                # Ensure the value is JSON-serializable for the webclient.
-                'date': fields.Date.to_string(payment.cheque_expiry_date),
+                'date': payment.cheque_expiry_date,
                 'days': days_remaining,
                 'amount': payment.amount,
                 'currency': payment.currency_id.symbol,
                 'status': status,
                 'partner': payment.partner_id.display_name,
-                'invoice': linked_invoice.display_name if linked_invoice else '',
+                'invoice': linked_invoice.name or '',
             })
 
         return sorted(cheque_list, key=lambda item: item['days'])
